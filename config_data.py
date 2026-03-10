@@ -10,3 +10,10 @@ chunk_size = 1000
 chunk_overlap = 100
 separators = ["\n\n", "\n", " ", ""]
 max_split_char_number = 1000 #分割阙值——超过就进行分割
+
+
+#
+similarity_threshold = 2
+
+embedding_model_name = "text-embedding-v4"
+chat_model_name = "qwen-plus"
