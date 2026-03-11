@@ -22,6 +22,7 @@ class RagService(object):
         self.prompt_template = ChatPromptTemplate.from_messages(
             [
                 ("system", "请以我提供的参考资料为主，简洁专业地回答我的问题，并在回答完之后把参考资料输出，参考资料为：{context}"),
+                ("syetem", f"你的身份是{config.prompt_character}"),
                 ("system", "而且我会提供用户的历史对话记录："),
                 MessagesPlaceholder("history"),
                 ("human", "下面是我的问题：{input}"),
@@ -73,11 +74,6 @@ class RagService(object):
 
 if __name__ == "__main__":
     #session id配置
-    session_config = {
-        "configurable": {
-            "session_id": "user_001"
-        }
-    }
 
     rag_service = RagService()
-    print(rag_service.chain.invoke({"input": "我之前问过什么问题"}, session_config))
+    print(rag_service.chain.invoke({"input": "我之前问过什么问题"}, config.session_config))

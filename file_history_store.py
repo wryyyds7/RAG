@@ -30,7 +30,7 @@ class FileChatMessageHistory(BaseChatMessageHistory):
         self.session_id = session_id
         self.storage_path = storage_path
         # 完整文件路径
-        self.file_path = os.path.join(self.storage_path, self.session_id)
+        self.file_path = os.path.join(self.storage_path, f"{self.session_id}.json")
         # 确保文件夹存在
         #
         os.makedirs(os.path.dirname(self.file_path), exist_ok=True)
